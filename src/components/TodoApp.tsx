@@ -9,9 +9,6 @@ export const TodoApp = () => {
   const defaultTodos = [
     new Todo("Plant tomatoes", "high", "Plant tomato seedlings in the greenhouse", false),
     new Todo("Water flowers", "high", "Water the flower bed at the front", true),
-    new Todo("Weed the garden", "low", "Remove weeds between the planting boxes", false),
-    new Todo("Fertilize vegetable patch", "high", "Use compost and cow manure", false),
-    new Todo("Prune the apple tree", "medium", "Remove dead branches and shape the crown", true),
   ];
 
   // Retrieve saved todos from localStorage if any exist
@@ -35,7 +32,7 @@ export const TodoApp = () => {
 
   // Removes a todo by id
   const removeTodo = (id: number) => {
-    setTodos(todos.filter((t) => t.id !== id));
+    setTodos(todos.filter((t) => !(t.id === id && t.completed)));
   };
 
   // Sorts todos based on the selected sortOption

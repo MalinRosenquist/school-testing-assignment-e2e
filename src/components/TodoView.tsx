@@ -47,10 +47,14 @@ export const TodoView = ({ todo, toggleCompleted, removeTodo }: TodoViewProps) =
 
           {/* Buttons */}
           <div className="w-full flex justify-center gap-x-3 p-3">
-            <Button className="btn bg-[#14612E] hover:bg-[#197638] transition" onClick={() => toggleCompleted(todo.id)}>
+            <Button className="btn bg-[#14612E] hover:bg-[#197638] transition" onClick={() => toggleCompleted(todo.id)} disabled={todo.completed}>
               {todo.completed ? "Undo" : "Done"}
             </Button>
-            <Button className="btn bg-[#9E3515] hover:bg-[#BE3F19] transition" onClick={() => removeTodo(todo.id)}>
+            <Button
+              className={`btn bg-[#9E3515] hover:bg-[#BE3F19] transition ${!todo.completed ? "opacity-75 cursor-not-allowed" : ""}`}
+              onClick={() => removeTodo(todo.id)}
+              disabled={!todo.completed}
+            >
               Delete
             </Button>
           </div>

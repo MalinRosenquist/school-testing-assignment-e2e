@@ -2,6 +2,7 @@ type ButtonProps = {
   children: React.ReactNode;
   className: string;
   onClick?: React.MouseEventHandler<HTMLButtonElement>;
+  disabled?: boolean;
 };
 
 export const Button = ({ children, className, onClick }: ButtonProps) => {
