@@ -42,4 +42,15 @@ describe("<AddTodo />", () => {
     cy.get("@addTodo").should("not.have.been.called");
   });
 
+  it("clears form fiealds after submit", () => {
+    cy.get("#title").type("New Task");
+    cy.get("#description").type("Fields chould be cleared");
+    cy.get("#priority").select("Medium");
+
+    cy.get(".btn").click();
+
+    cy.get("#title").should("have.value", "");
+    cy.get("#description").should("have.value", "");
+    cy.get("#priority").should("have.value", "low");
+  });
 });
