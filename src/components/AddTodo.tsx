@@ -79,6 +79,7 @@ export const AddTodo = ({ addTodo }: AddTodoProps) => {
             </label>
             <select
               id="priority"
+              value={todo.priority}
               onChange={handleChange}
               className="border px-2 py-1  bg-blue-50 border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-200"
             >
