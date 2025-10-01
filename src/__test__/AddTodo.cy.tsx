@@ -36,9 +36,20 @@ describe("<AddTodo />", () => {
     });
   });
 
-  it("should not submit form if required field is empty", () => {
+  it("should not submit form if only title is filled", () => {
+    cy.get("#title").type("Only title");
     cy.get(".btn").click();
+    cy.get("@addTodo").should("not.have.been.called");
+  });
 
+  it("should not submit form if only description is filled", () => {
+    cy.get("#description").type("Only description");
+    cy.get(".btn").click();
+    cy.get("@addTodo").should("not.have.been.called");
+  });
+
+  it("should not submit form if all inputs are empty", () => {
+    cy.get(".btn").click();
     cy.get("@addTodo").should("not.have.been.called");
   });
 
