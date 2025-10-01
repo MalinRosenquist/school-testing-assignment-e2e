@@ -23,4 +23,24 @@ describe("<TodoApp />", () => {
       });
   });
 
+  it("remove todo when done", () => {
+    cy.contains(".todo-item h3", "Water flowers")
+      .closest(".todo-item")
+      .within(() => {
+        cy.contains("button", "Delete").should("not.be.disabled").click();
+      });
+
+    cy.get(".todo-item").should("have.length", 1);
+    cy.get(".todo-item").contains("h3", "Water flowers").should("not.exist");
+  });
+
+  it("can not remove todo when undone", () => {
+    cy.contains(".todo-item h3", "Plant tomatoes")
+      .closest(".todo-item")
+      .within(() => {
+        cy.contains("button", "Delete").should("be.disabled").click({ force: true });
+      });
+
+    cy.contains(".todo-item h3", "Plant tomatoes").should("exist");
+  });
 });
