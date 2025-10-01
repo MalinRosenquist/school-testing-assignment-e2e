@@ -28,6 +28,12 @@ describe("<AddTodo />", () => {
     cy.get("#priority").should("have.value", "low");
   });
 
+  it("allows selecting all priority alternatives", () => {
+    cy.get("#priority").select("low").should("have.value", "low");
+    cy.get("#priority").select("medium").should("have.value", "medium");
+    cy.get("#priority").select("high").should("have.value", "high");
+  });
+
   it("updates form fields on user interaction", () => {
     cy.get("#title").type("Test todo").should("have.value", "Test todo");
     cy.get("#description").type("Testing user interaction").should("have.value", "Testing user interaction");
