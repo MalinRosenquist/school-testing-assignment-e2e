@@ -22,6 +22,12 @@ describe("<AddTodo />", () => {
     cy.get(".btn").should("contain", "Add task");
   });
 
+  it("shows default value on first render", () => {
+    cy.get("#title").should("have.value", "");
+    cy.get("#description").should("have.value", "");
+    cy.get("#priority").should("have.value", "low");
+  });
+
   it("updates form fields on user interaction", () => {
     cy.get("#title").type("Test todo").should("have.value", "Test todo");
     cy.get("#description").type("Testing user interaction").should("have.value", "Testing user interaction");
