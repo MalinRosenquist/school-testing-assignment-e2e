@@ -1,0 +1,45 @@
+import { AddTodo } from "../components/AddTodo";
+import "../index.css";
+
+describe("<AddTodo />", () => {
+  beforeEach(() => {
+    const addTodoMock = cy.stub().as("addTodo");
+    cy.mount(<AddTodo addTodo={addTodoMock} />);
+  });
+
+  it("renders form with correct labels and form fields", () => {
+    cy.contains("Add new todo").should("exist");
+
+    cy.get("label.label-title").should("have.attr", "for", "title");
+    cy.get("#title").should("exist");
+
+    cy.get(".label-description").should("have.attr", "for", "description");
+    cy.get("#description").should("exist");
+
+    cy.get(".label-priority").should("have.attr", "for", "priority");
+    cy.get("#priority").should("exist");
+
+    cy.get(".btn").should("contain", "Add task");
+  });
+
+  it("updates form fields on user interaction", () => {
+    cy.get("#title").type("Test todo").should("have.value", "Test todo");
+    cy.get("#description").type("Testing user interaction").should("have.value", "Testing user interaction");
+    cy.get("#priority").select("High").should("have.value", "high");
+
+    cy.get(".btn").click();
+    cy.get("@addTodo").should("have.been.calledOnce").and("have.been.calledWithMatch", {
+      title: "Test todo",
+      description: "Testing user interaction",
+      priority: "high",
+      completed: false,
+    });
+  });
+
+  it("should not submit form if required field is empty", () => {
+    cy.get(".btn").click();
+
+    cy.get("@addTodo").should("not.have.been.called");
+  });
+
+});
