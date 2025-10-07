@@ -10,16 +10,16 @@ describe("<AddTodo />", () => {
   it("renders form with correct labels and form fields", () => {
     cy.contains("Add new todo").should("exist");
 
-    cy.get("label.label-title").should("have.attr", "for", "title");
+    cy.get('[data-testid="label-title"]').should("have.attr", "for", "title");
     cy.get("#title").should("exist");
 
-    cy.get(".label-description").should("have.attr", "for", "description");
+    cy.get('[data-testid="label-description"]').should("have.attr", "for", "description");
     cy.get("#description").should("exist");
 
-    cy.get(".label-priority").should("have.attr", "for", "priority");
+    cy.get('[data-testid="label-priority"]').should("have.attr", "for", "priority");
     cy.get("#priority").should("exist");
 
-    cy.get(".btn").should("contain", "Add task");
+    cy.get('[data-testid="submit-btn"]').should("contain", "Add task");
   });
 
   it("shows default value on first render", () => {
@@ -65,7 +65,7 @@ describe("<AddTodo />", () => {
     cy.get("@addTodo").should("not.have.been.called");
   });
 
-  it("clears form fiealds after submit", () => {
+  it("clears form fields after submit", () => {
     cy.get("#title").type("New Task");
     cy.get("#description").type("Fields chould be cleared");
     cy.get("#priority").select("Medium");
