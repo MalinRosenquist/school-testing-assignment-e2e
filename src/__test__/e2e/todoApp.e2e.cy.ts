@@ -1,7 +1,8 @@
 describe("Todo app E2E", () => {
   beforeEach(() => {
-    cy.clearLocalStorage();
-    cy.visit("http://localhost:5173/");
+    cy.clearLocalStorage().then(() => {
+      cy.visit("http://localhost:5173/");
+    });
   });
 
   it("save and load todo from localStorage", () => {
