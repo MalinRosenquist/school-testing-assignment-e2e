@@ -7,4 +7,12 @@ export default defineConfig({
       bundler: "vite",
     },
   },
+
+  e2e: {
+    specPattern: "src/__test__/e2e/**/*.cy.{js,jsx,ts,tsx}",
+    setupNodeEvents(on, config) {
+      // implement node event listeners here
+      return config;
+    },
+  },
 });
