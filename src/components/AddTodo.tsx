@@ -45,7 +45,7 @@ export const AddTodo = ({ addTodo }: AddTodoProps) => {
         <div className="flex flex-col space-y-4">
           {/* Title */}
           <div className="flex flex-col text-left">
-            <label htmlFor="title" className="label-title font-semibold">
+            <label htmlFor="title" data-testid="label-title" className="font-semibold">
               Title
             </label>
             <input
@@ -60,7 +60,7 @@ export const AddTodo = ({ addTodo }: AddTodoProps) => {
 
           {/* Description */}
           <div className="flex flex-col text-left">
-            <label htmlFor="description" className="label-description font-semibold">
+            <label htmlFor="description" data-testid="label-description" className=" font-semibold">
               Description
             </label>
             <textarea
@@ -74,7 +74,7 @@ export const AddTodo = ({ addTodo }: AddTodoProps) => {
 
           {/* Priority */}
           <div className="flex flex-col text-left">
-            <label htmlFor="priority" className="label-priority font-semibold">
+            <label htmlFor="priority" data-testid="label-priority" className=" font-semibold">
               Priority
             </label>
             <select
@@ -90,7 +90,9 @@ export const AddTodo = ({ addTodo }: AddTodoProps) => {
           </div>
 
           {/* Submit button */}
-          <Button className="btn bg-[#38578A] hover:bg-[#49699e] mt-3 hover:border-[38578A]">Add task</Button>
+          <Button dataTestId="submit-btn" className="btn bg-[#38578A] hover:bg-[#49699e] mt-3 hover:border-[38578A]">
+            Add task
+          </Button>
         </div>
       </form>
     </>
