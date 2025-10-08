@@ -2,28 +2,29 @@
 
 ## Description
 
-This is a simple To Do application built with React in a previous educational project. The main focus of this project has been to write robust end-to-end (E2E) tests with Cypress to verify the full user flow. I also experimented with component testing to verify individual component behavior.
+This is a simple Todo application built with React as an earlier educational project. The main focus of this project has been to write robust end-to-end (E2E) tests with Cypress to verify the full user flow. I also experimented with component testing to verify individual component behavior.
 
 The app allows users to:
 
-- Add new todo tasks with a title, description, and priority
-- Mark todos as completed or not completed (toggle)
-- Remove todos, but only if they are marked as completed
-- Display two pre-filled todos on startup — one completed and one not completed
+- Add new todos with a title, description, and priority
+- Toggle todos between completed and not completed
+- Sort todos by different criteria
+- Remove todos (only those marked as completed)
+- Display two pre-filled todos on startup (one completed and one not completed)
 
 ## Features
 
-- **Add todo:** <br>
-  A form with inputs for title, description, and priority (low, medium, high). Validation requires both title and description.
+- **Add todo:**  
+  A form with inputs for title, description, and priority (low, medium, high). Both title and description are required.
 
-- **Toggle todo status:** <br>
-  Each todo can be toggled between "Done" and "Undo".
+- **Toggle todo status:**  
+  Each todo can be marked as complete or not completed by using "Done"/"Undo" button.
 
-- **Remove todo:** <br>
-  Only completed todos can be removed (the delete button is enabled only then).
+- **Remove todo:**  
+  The delete button is only enabled for completed todos.
 
-- **Sorting:** <br>
-  Options to sort/filter todos by status and priority.
+- **Sorting:**  
+  Options to sort/filter todos by status, priority and title. By default, todos are displayed with the most recently added todo at the top.
 
 ## Testing with Cypress
 
@@ -39,16 +40,16 @@ I have written component tests for key parts of the app, such as:
 
 ### E2E Tests
 
-The E2E tests verify the complete user flow end-to-end:
+The E2E tests verify the complete user flow from start to finish:
 
 - The app loads with two default todos (one completed, one not).
 - Users can add new todos via the form.
-- Users can mark todos as done and undone.
+- Users can mark todos as completed and not completed.
 - Only completed todos can be deleted.
 - Todos are saved in localStorage and persist after page reload.
 - Validation prevents adding todos without title or description.
 
-## Test screenshots
+## Test Screenshots
 
 ### Component Test – AddTodo
 
@@ -81,11 +82,11 @@ The E2E tests verify the complete user flow end-to-end:
 
 ### Install
 
-Clone project and navigate to folder:
+Clone the project and navigate to the project folder (replace `<folder-name>` with the name of the folder where the project was cloned — by default, it's the same as the repo name):
 
 ```bash
 git clone https://github.com/Medieinstitutet/fed24d-testning-inl2-MalinRosenquist.git
-cd fed24d-testning-inl2-MalinRosenquist
+cd <folder-name>
 ```
 
 Install all dependencies:
@@ -116,6 +117,6 @@ npx cypress run
 
 ## Author
 
-- [Malin Rosenquist](https://www.github.com/malinrosenquist)
+- [Malin Rosenquist](https://github.com/malinrosenquist)
 
 Feel free to reach out if you have questions or feedback!
