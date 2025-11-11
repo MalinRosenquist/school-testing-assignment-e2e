@@ -1,7 +1,7 @@
 {
   "name": "testning-todo",
   "private": true,
-  "homepage": "https://github.com/Medieinstitutet/fed24d-testning-inl2-MalinRosenquist",
+  "homepage": "https://github.com/MalinRosenquist/school-testing-assignment-e2e",
   "version": "0.0.0",
   "type": "module",
   "scripts": {
