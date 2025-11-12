@@ -4,6 +4,6 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: "/MalinRosenquist/school-testing-assignment-e2e/",
+  base: "/school-testing-assignment-e2e/",
   plugins: [react(), tailwindcss()],
 });
